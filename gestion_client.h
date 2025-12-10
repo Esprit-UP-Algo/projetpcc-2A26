@@ -5,6 +5,8 @@
 #include <QDate>
 #include <QList>
 #include <QSqlQuery>
+/*#include <opencv2/opencv.hpp>  // ⭐ AJOUTER
+#include <opencv2/objdetect.hpp>*/
 
 class gestion_client
 {
@@ -60,6 +62,11 @@ public:
 
     bool isValid() const;
     QString toString() const;
+
+    /*static bool validerVisageHumain(const QString &cheminPhoto, QString &erreurMessage);
+    static void verifierInstallationOpenCV();*/
+    static QString genererNomCourtPhoto(const QString &cheminOriginal);
+    static QString copierPhotoVersDossier(const QString &sourcePath);
 
 private:
     int m_id;

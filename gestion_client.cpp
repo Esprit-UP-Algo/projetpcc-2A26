@@ -4,7 +4,10 @@
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QSqlError>
-
+#include <QFileInfo>
+#include <QDir>
+#include <QDateTime>
+#include <QCoreApplication>
 gestion_client::gestion_client()
 {
     m_id = 0;
@@ -298,6 +301,162 @@ bool gestion_client::modifierClient(int id, const QString &nom, const QString &p
         erreurMessage = "Erreur modification : " + query.lastError().text();
         return false;
     }
+}
+/*
+bool gestion_client::validerVisageHumain(const QString &cheminPhoto, QString &erreurMessage)
+{
+    try {
+        cv::Mat image = cv::imread(cheminPhoto.toStdString());
+        if (image.empty()) {
+            erreurMessage = "❌ Impossible de charger l'image !";
+            return false;
+        }
+
+        qDebug() << "📷 Image chargée:" << image.cols << "x" << image.rows;
+
+        // Redimensionner si nécessaire
+        if (image.rows > 800 || image.cols > 800) {
+            cv::resize(image, image, cv::Size(600, 600));
+        }
+
+        // Convertir en niveaux de gris
+        cv::Mat grayImage;
+        cv::cvtColor(image, grayImage, cv::COLOR_BGR2GRAY);
+        cv::equalizeHist(grayImage, grayImage);
+
+        // Charger le détecteur
+        cv::CascadeClassifier faceCascade;
+        QString cascadePath = QCoreApplication::applicationDirPath() + "/haarcascade_frontalface_default.xml";
+
+        if (!faceCascade.load(cascadePath.toStdString())) {
+            erreurMessage = "❌ Fichier de détection introuvable !";
+            return false;
+        }
+
+        // Détecter les visages
+        std::vector<cv::Rect> faces;
+        faceCascade.detectMultiScale(grayImage, faces, 1.1, 4, 0, cv::Size(60, 60));
+
+        qDebug() << "🔍 Visages détectés (premier passage):" << faces.size();
+
+        // Essai avec paramètres plus sensibles si aucun visage
+        if (faces.empty()) {
+            faceCascade.detectMultiScale(grayImage, faces, 1.05, 3, 0, cv::Size(40, 40));
+            qDebug() << "🔍 Visages détectés (second passage):" << faces.size();
+        }
+
+        // Refuser les multiples visages
+        if (faces.size() > 1) {
+            erreurMessage = QString("❌ Photo refusée !\n\n"
+                                    "%1 visages détectés.\n\n"
+                                    "Une seule personne par photo est autorisée.")
+                                .arg(faces.size());
+            return false;
+        }
+
+        // Accepter si 1 visage détecté
+        if (faces.size() == 1) {
+            cv::Rect face = faces[0];
+            double ratio = (double)face.width / face.height;
+
+            qDebug() << "✅ Visage détecté - Ratio:" << ratio
+                     << "Taille:" << face.width << "x" << face.height;
+
+            // Vérifications basiques
+            if (ratio < 0.5 || ratio > 2.0) {
+                erreurMessage = "❌ Format de visage inhabituel !";
+                return false;
+            }
+
+            if (face.width < 30 || face.height < 30) {
+                erreurMessage = "❌ Visage trop petit !";
+                return false;
+            }
+
+            return true;
+        }
+
+        // Aucun visage
+        erreurMessage = "❌ Aucun visage détecté !\n\n"
+                        "Conseils :\n"
+                        "• Photo bien éclairée\n"
+                        "• Visage face à la caméra\n"
+                        "• Pas trop loin/près\n"
+                        "• Fond simple";
+        return false;
+
+    } catch (const cv::Exception& e) {
+        erreurMessage = QString("❌ Erreur OpenCV : %1").arg(e.what());
+        qDebug() << "❌ OpenCV Exception:" << e.what();
+        return false;
+    } catch (...) {
+        erreurMessage = "❌ Erreur inconnue lors de l'analyse";
+        return false;
+    }
+}
+
+// ⭐ NOUVELLE FONCTION : Vérifier installation OpenCV
+void gestion_client::verifierInstallationOpenCV()
+{
+    qDebug() << "=== VÉRIFICATION OPENCV ===";
+    qDebug() << "Version OpenCV:" << CV_VERSION;
+
+    QStringList cascadesToCheck = {
+        "C:/opencv-mingw/OpenCV-MinGW-Build-OpenCV-4.5.5-x64/etc/haarcascades/",
+        QCoreApplication::applicationDirPath() + "/"
+    };
+
+    QStringList cascadeFiles = {
+        "haarcascade_frontalface_default.xml"
+    };
+
+    for (const QString& basePath : cascadesToCheck) {
+        for (const QString& file : cascadeFiles) {
+            QString fullPath = basePath + file;
+            if (QFile::exists(fullPath)) {
+                qDebug() << "   ✅" << file;
+            } else {
+                qDebug() << "   ❌" << file << "(manquant)";
+            }
+        }
+    }
+}*/
+
+// ⭐ NOUVELLE FONCTION : Générer nom court
+// Remplacer ces deux fonctions dans gestion_client.cpp :
+
+QString gestion_client::genererNomCourtPhoto(const QString &cheminOriginal)
+{
+    if (cheminOriginal.isEmpty()) return "";
+
+    QFileInfo fileInfo(cheminOriginal);
+    QString extension = fileInfo.suffix();
+
+    QString nomCourt = QString("pho_%1.%2")
+                           .arg(QDateTime::currentSecsSinceEpoch())
+                           .arg(extension.left(3));
+
+    return nomCourt.left(20);
+}
+
+QString gestion_client::copierPhotoVersDossier(const QString &sourcePath)
+{
+    if (sourcePath.isEmpty()) return "";
+
+    QDir dir;
+    QString dossier = "photos_clients";
+    if (!dir.exists(dossier)) {
+        dir.mkpath(dossier);
+    }
+
+    QString nomCourt = genererNomCourtPhoto(sourcePath);
+    QString destinationPath = dossier + "/" + nomCourt;
+
+    if (QFile::copy(sourcePath, destinationPath)) {
+        return nomCourt;
+    }
+
+    return "";
 }
 
 bool gestion_client::isValidId(int id) {

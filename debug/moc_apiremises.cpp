@@ -44,10 +44,9 @@ constexpr auto qt_meta_stringdata_CLASSApiRemisesENDCLASS = QtMocHelpers::string
     "message",
     "connexionTestee",
     "succes",
-    "onReponseRemise",
+    "onReponseAPI",
     "QNetworkReply*",
-    "reply",
-    "onTestConnexion"
+    "reply"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
@@ -60,7 +59,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSApiRemisesENDCLASS[] = {
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-       5,   14, // methods
+       4,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -68,13 +67,12 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSApiRemisesENDCLASS[] = {
        3,       // signalCount
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    1,   44,    2, 0x06,    1 /* Public */,
-       4,    1,   47,    2, 0x06,    3 /* Public */,
-       6,    1,   50,    2, 0x06,    5 /* Public */,
+       1,    1,   38,    2, 0x06,    1 /* Public */,
+       4,    1,   41,    2, 0x06,    3 /* Public */,
+       6,    1,   44,    2, 0x06,    5 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       8,    1,   53,    2, 0x08,    7 /* Private */,
-      11,    1,   56,    2, 0x08,    9 /* Private */,
+       8,    1,   47,    2, 0x08,    7 /* Private */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Float,    3,
@@ -82,7 +80,6 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSApiRemisesENDCLASS[] = {
     QMetaType::Void, QMetaType::Bool,    7,
 
  // slots: parameters
-    QMetaType::Void, 0x80000000 | 9,   10,
     QMetaType::Void, 0x80000000 | 9,   10,
 
        0        // eod
@@ -106,10 +103,7 @@ Q_CONSTINIT const QMetaObject ApiRemises::staticMetaObject = { {
         // method 'connexionTestee'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<bool, std::false_type>,
-        // method 'onReponseRemise'
-        QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<QNetworkReply *, std::false_type>,
-        // method 'onTestConnexion'
+        // method 'onReponseAPI'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<QNetworkReply *, std::false_type>
     >,
@@ -125,21 +119,13 @@ void ApiRemises::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 0: _t->remiseCalculee((*reinterpret_cast< std::add_pointer_t<float>>(_a[1]))); break;
         case 1: _t->erreurAPI((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
         case 2: _t->connexionTestee((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
-        case 3: _t->onReponseRemise((*reinterpret_cast< std::add_pointer_t<QNetworkReply*>>(_a[1]))); break;
-        case 4: _t->onTestConnexion((*reinterpret_cast< std::add_pointer_t<QNetworkReply*>>(_a[1]))); break;
+        case 3: _t->onReponseAPI((*reinterpret_cast< std::add_pointer_t<QNetworkReply*>>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         switch (_id) {
         default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
         case 3:
-            switch (*reinterpret_cast<int*>(_a[1])) {
-            default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-            case 0:
-                *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QNetworkReply* >(); break;
-            }
-            break;
-        case 4:
             switch (*reinterpret_cast<int*>(_a[1])) {
             default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
             case 0:
@@ -192,13 +178,13 @@ int ApiRemises::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 5)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 4;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 5)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 4;
     }
     return _id;
 }

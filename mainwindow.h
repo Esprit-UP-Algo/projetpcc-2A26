@@ -11,10 +11,35 @@
 #include "gestion_produit.h"
 #include "StatisticsWidget.h"
 #include "StatisticsWidgetProduit.h"
+#include "MapLocalisationDialog.h"
+#include "MapWidget.h"
 #include <QTableWidgetItem>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QPainter>
+#include <QPrinter>
+#include <QTextDocument>
+#include <QFileDialog>
+#include <QTextTable>
+#include <QTextCursor>
+#include <QTextTableFormat>
+#include <QTextCharFormat>
+#include <QPageSize>
+#include <QPageLayout>
+#include <cmath> // Pour sin()
+#include <QTableWidgetItem>
+
+#include <QSerialPort>
+#include <QSerialPortInfo>
+
+
+
+
+#include <QTableWidgetItem>
+#include <QSerialPort>
+#include <QSerialPortInfo>
+#include <QTimer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -31,12 +56,13 @@ public:
     ~MainWindow();
 
 private slots:
+
     void onTestAPIClicked();
 
     void onRemiseCalculee(float remise);
     void onErreurAPI(const QString &message);
     void onConnexionAPITestee(bool succes);
-    
+
     void ajusterPositionStatistiques();
     void on_searchLineEdit_4_textChanged(const QString &text);
     void on_btnExporter_4_clicked();
@@ -76,6 +102,11 @@ private slots:
     void onTableFournisseurItemChanged(QTableWidgetItem *item);
     void onTableProduitItemChanged(QTableWidgetItem *item);
 
+
+    void on_tablePersonnel_2_doubleClicked(const QModelIndex &index);
+    void chargerEtAfficherLocal(int id);
+
+
     void on_searchLineEdit_3_textChanged(const QString &text);
     void on_btnExporter_3_clicked();
     void on_tableClients_doubleClicked(const QModelIndex &index);
@@ -93,6 +124,43 @@ private slots:
     void rafraichirStatistiquesProduits();
     void verifierStockFaible();
 
+    // Animation CA
+    void demarrerAnimationCA();
+    void arreterAnimationCA();
+    void updateCAAnimation();
+    void rechargerTableauLocaux();
+    void surlignerNouveauLocal(int localId);
+
+
+    bool validerChampLocal(int champType, const QString &text);
+    void validerFormulaireLocalComplet();
+
+
+    void validerChiffreAffaires(const QString &text);
+    void on_btnFilter_2_clicked();
+    void on_btnExporter_2_clicked();
+    void on_btnSupprimerLocal_clicked();
+
+
+    void rafraichirToutesStatistiquesLocaux();
+    void onPageLocauxChanged();
+    void on_btnRechercher_2_clicked();
+    void rechercherLocalBouton();
+    void supprimerEtRafraichirLocal(int localId);
+    void on_btnConfirmer_6_clicked();
+    void on_lineEditPrenom_2_textChanged(const QString &text);
+    void onSerialReadyRead();
+    void onArduinoTableContextMenu(const QPoint &pos);
+
+
+    //arduino
+    void readSerial();            // slot when data arrives
+    void scanForArduino();        // try to auto-detect port
+    void connectToPort(const QString &portName);
+    void initSerial();
+    void insertReceivedText(const QString &text);
+
+
 private:
     Ui::MainWindow *ui;
     StatisticsWidget *m_statsWidget;
@@ -101,6 +169,23 @@ private:
     QString photoPath;
     QString ordonnancePath;
     ApiRemises *m_apiRemises;
+    QTimer *animationTimer;
+    double animationValue;
+
+
+
+    // Structures données
+    QMap<QString, QPoint> addressPoints;
+    QSet<QString> adressesAvecLocal;
+
+
+    //arduino
+    QSerialPort *m_seriall = nullptr;
+    QTimer *m_portScanTimer = nullptr;
+    QString m_serialBufferr;
+
+
+
 
     void initialiserAPI();
     void gererRemiseAutomatique();
@@ -126,8 +211,11 @@ private:
                                 const QString &ordonnance, const QString &photo,
                                 QString &erreurMessage);
     bool ligneCorrespondFiltre(int row, const QString &filtre);
-    void appliquerFiltre(const QString &filtre);
+    //void appliquerFiltre(const QString &filtre);
+    void appliquerFiltreAvecSQL(const QString &filtre, const QString &recherche);
     void reinitialiserFiltres();
+    void afficherPhotoPleinCadre(const QString &cheminPhoto);
+
     void decrementerQuantiteProduit(int idProduit);
     QString genererNomCourt(const QString &cheminOriginal, const QString &prefixe);
     QString copierFichierVersDossierApp(const QString &sourcePath, const QString &dossier, const QString &prefixe);
@@ -146,7 +234,54 @@ private:
     void reinitialiserFiltresFournisseur();
     void trierTableauFournisseur(const QString &critere);
     void highlightLowStockProducts();
+    void mettreAJourAlertesEtCouleursStock();
     void showStockAlert();
+
+
+
+    // Méthodes carte
+    void chargerAdressesExistantesEtMettreAJourCarte();
+    void mettreAJourCarteAvecTousLesPins();
+
+    // Méthodes animation CA
+    QColor getCAColor(float chiffreAffaire);
+    void testerEtatTableau();
+
+    // Méthodes objectifs
+    QStringList genererObjectifsLocal(int localId);
+    void afficherObjectifsLocal(int localId, const QStringList &objectifs);
+    float calculerObjectifCANumerique(float caActuel);
+    QString genererObjectifStocks(int localId);
+    QString genererObjectifClients(int localId);
+    QString genererObjectifPromotions(int localId);
+    void mettreAJourCouleurLigne(int row, float chiffreAffaire);
+
+    // Serial port for Arduino RFID reader
+    QSerialPort *m_serial;
+    QByteArray m_serialBuffer;
+    QTableWidget *m_tableArduino;
+
+    void initSerialPort();
+    void processUid(const QString &uid);
+    bool uidExistsInDb(const QString &uid);
+    bool insertUidInDb(const QString &uid);
+    bool deleteUidInDb(const QString &uid);
+    void sendSerialResponse(const QString &msg);
+    void handleExistingUid(const QString &uid);
+    QString formatDuration(qint64 seconds);
+    void rafraichirTableArduino();
+
+    void supprimerLocalAvecRafraichissement(int localId);
+
+
+
+
+
+
+
+
+
+
 };
 
 #endif

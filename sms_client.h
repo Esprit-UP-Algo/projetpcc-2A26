@@ -1,3 +1,4 @@
+
 #ifndef SMS_CLIENT_H
 #define SMS_CLIENT_H
 
@@ -9,6 +10,12 @@
 #include <QPushButton>
 #include <QMessageBox>
 #include <QDebug>
+#include <QTimer>
+#include <QNetworkAccessManager>
+#include <QNetworkRequest>
+#include <QNetworkReply>
+#include <QUrlQuery>
+#include <QRegularExpression>
 
 class SMS_client : public QDialog
 {
@@ -24,10 +31,12 @@ private slots:
     void onEnvoyerClicked();
     void onAnnulerClicked();
     void updateCaracteresCount();
+    void onTwilioReplyFinished(QNetworkReply *reply);
 
 private:
     QString m_phoneNumber;
     QString m_clientName;
+    QNetworkAccessManager *m_networkManager;
 
     // Widgets
     QLabel *lblClientInfo;
@@ -40,6 +49,10 @@ private:
     // Layouts
     QVBoxLayout *mainLayout;
     QHBoxLayout *buttonLayout;
+
+    // Méthodes privées pour Twilio
+    QString formatPhoneNumber(const QString &numero);
+    void envoyerSMSTwilio(const QString &numero, const QString &message);
 };
 
 #endif // SMS_CLIENT_H
