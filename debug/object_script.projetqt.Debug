@@ -8,6 +8,8 @@ debug/gestion_locaux.o
 debug/gestion_produit.o
 debug/main.o
 debug/mainwindow.o
+debug/maplocalisationdialog.o
+debug/mapwidget.o
 debug/sms_client.o
 debug/statisticswidget.o
 debug/qrc_M.o
@@ -20,5 +22,7 @@ debug/qrc_resources.o
 debug/moc_StatisticsWidgetProduit.o
 debug/moc_apiremises.o
 debug/moc_mainwindow.o
+debug/moc_maplocalisationdialog.o
+debug/moc_mapwidget.o
 debug/moc_sms_client.o
 debug/moc_statisticswidget.o

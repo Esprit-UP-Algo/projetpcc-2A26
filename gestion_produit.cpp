@@ -1,6 +1,4 @@
 #include "gestion_produit.h"
-#include <QDebug>
-#include <QMessageBox>
 
 Gestion_Produit::Gestion_Produit()
 {
@@ -42,7 +40,6 @@ Gestion_Produit::Gestion_Produit(int id, const QString &marque, const QString &m
     setIdLocal(idLocal);
 }
 
-// Getters
 int Gestion_Produit::getId() const { return m_id; }
 QString Gestion_Produit::getMarque() const { return m_marque; }
 QString Gestion_Produit::getModele() const { return m_modele; }
@@ -58,7 +55,6 @@ int Gestion_Produit::getIdClient() const { return m_idClient; }
 int Gestion_Produit::getIdFournisseur() const { return m_idFournisseur; }
 int Gestion_Produit::getIdLocal() const { return m_idLocal; }
 
-// Setters
 bool Gestion_Produit::setId(int id) {
     if (!isValidId(id)) return false;
     m_id = id;
@@ -135,7 +131,6 @@ bool Gestion_Produit::setIdLocal(int idLocal) {
     return true;
 }
 
-// CRUD Operations
 bool Gestion_Produit::ajouterProduit(int id, const QString &marque, const QString &modele,
                                      const QString &type, const QString &couleur, float prix,
                                      float remise, int quantite, const QString &matiere,
@@ -143,7 +138,6 @@ bool Gestion_Produit::ajouterProduit(int id, const QString &marque, const QStrin
                                      int idClient, int idFournisseur, int idLocal,
                                      QString &erreurMessage)
 {
-    // Validation
     if (!isValidId(id)) { erreurMessage = "ID invalide !"; return false; }
     if (!isValidMarque(marque)) { erreurMessage = "Marque invalide !"; return false; }
     if (!isValidModele(modele)) { erreurMessage = "Modèle invalide !"; return false; }
@@ -151,7 +145,6 @@ bool Gestion_Produit::ajouterProduit(int id, const QString &marque, const QStrin
     if (!isValidPrix(prix)) { erreurMessage = "Prix invalide !"; return false; }
     if (!isValidQuantite(quantite)) { erreurMessage = "Quantité invalide !"; return false; }
 
-    // Connexion
     Connection c;
     if (!c.createconnect()) {
         erreurMessage = "Connexion échouée !";
@@ -160,7 +153,6 @@ bool Gestion_Produit::ajouterProduit(int id, const QString &marque, const QStrin
 
     QSqlDatabase db = QSqlDatabase::database();
 
-    // Vérifier ID existant
     QSqlQuery check(db);
     check.prepare("SELECT 1 FROM PRODUIT WHERE ID_PRODUIT = :id");
     check.bindValue(":id", id);
@@ -169,14 +161,12 @@ bool Gestion_Produit::ajouterProduit(int id, const QString &marque, const QStrin
         return false;
     }
 
-    // Insertion
     QSqlQuery query(db);
     query.prepare(
         "INSERT INTO PRODUIT (ID_PRODUIT, MARQUE, MODELE, TYPE, COULEUR, PRIX, "
         "REMISE, QUANTITÉ, MATIERE, GENRE, DATE_A) "
         "VALUES (:id, :marque, :modele, :type, :couleur, :prix, :remise, :quantite, "
         ":matiere, :genre, :date)"
-
         );
 
     query.bindValue(":id", id);
@@ -244,7 +234,7 @@ QList<Gestion_Produit> Gestion_Produit::chargerTousLesProduits()
     QSqlQuery query;
     query.prepare(
         "SELECT ID_PRODUIT, MARQUE, MODELE, TYPE, COULEUR, PRIX, REMISE, "
-        "QUANTITÉ, MATIERE, GENRE, DATE_A, ID_CLIENT, ID_FOURNISSEUR, ID_LOCAL "
+        "QUANTITÉ, MATIERE, GENRE, DATE_A "
         "FROM PRODUIT ORDER BY MARQUE, MODELE"
         );
 
@@ -278,7 +268,6 @@ bool Gestion_Produit::modifierProduit(int id, const QString &marque, const QStri
                                       int idClient, int idFournisseur, int idLocal,
                                       QString &erreurMessage)
 {
-    // Validation
     if (!isValidId(id)) { erreurMessage = "ID invalide !"; return false; }
     if (!isValidMarque(marque)) { erreurMessage = "Marque invalide !"; return false; }
     if (!isValidModele(modele)) { erreurMessage = "Modèle invalide !"; return false; }
@@ -297,8 +286,7 @@ bool Gestion_Produit::modifierProduit(int id, const QString &marque, const QStri
     query.prepare(
         "UPDATE PRODUIT SET MARQUE = :marque, MODELE = :modele, TYPE = :type, "
         "COULEUR = :couleur, PRIX = :prix, REMISE = :remise, QUANTITÉ = :quantite, "
-        "MATIERE = :matiere, GENRE = :genre, DATE_A = :date, ID_CLIENT = :idClient, "
-        "ID_FOURNISSEUR = :idFournisseur, WHERE ID_PRODUIT = :id"
+        "MATIERE = :matiere, GENRE = :genre, DATE_A = :date"
         );
 
     query.bindValue(":id", id);
@@ -330,7 +318,6 @@ bool Gestion_Produit::modifierProduit(int id, const QString &marque, const QStri
     }
 }
 
-// Validation
 bool Gestion_Produit::isValidId(int id) { return id > 0; }
 
 bool Gestion_Produit::isValidMarque(const QString &marque) {

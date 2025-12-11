@@ -3,7 +3,6 @@
 
 #include <QString>
 #include <QDate>
-#include <QRegularExpression>
 #include <QSqlQuery>
 #include <QSqlError>
 #include "connection.h"

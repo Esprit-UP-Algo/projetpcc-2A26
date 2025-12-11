@@ -8,6 +8,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QTimer>
+#include <QRegularExpression>
 
 class ApiRemises : public QObject
 {
@@ -34,12 +35,11 @@ signals:
     void connexionTestee(bool succes);
 
 private slots:
-    void onReponseRemise(QNetworkReply *reply);
-    void onTestConnexion(QNetworkReply *reply);
+    void onReponseAPI(QNetworkReply *reply);
 
 private:
     QNetworkAccessManager *m_manager;
-    QString m_baseUrl;
+    QString m_apiKey;
     bool m_modeSimulation;
 
     // Méthodes de simulation

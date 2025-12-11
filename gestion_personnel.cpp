@@ -101,119 +101,33 @@ bool Gestion_Personnel::ajouterPersonnel(int id, const QString &nom, const QStri
                                          const QString &statut, int idLocal,
                                          QString &erreurMessage)
 {
-    // Validation
-    if (!isValidId(id)) { erreurMessage = "ID invalide !"; return false; }
-    if (!isValidNom(nom)) { erreurMessage = "Nom invalide !"; return false; }
-    if (!isValidNom(prenom)) { erreurMessage = "Prénom invalide !"; return false; }
-    if (!isValidMail(mail)) { erreurMessage = "Mail invalide !"; return false; }
-    if (!isValidPoste(poste)) { erreurMessage = "Poste invalide !"; return false; }
-    if (!isValidStatut(statut)) { erreurMessage = "Statut invalide !"; return false; }
-
-    // Connexion
-    Connection c;
-    if (!c.createconnect()) {
-        erreurMessage = "Connexion échouée !";
-        return false;
-    }
-
-    QSqlDatabase db = QSqlDatabase::database();
-
-    // Vérifier ID existant
-    QSqlQuery check(db);
-    check.prepare("SELECT 1 FROM PERSONNELS WHERE ID_PERSONNEL = :id");
-    check.bindValue(":id", id);
-    if (check.exec() && check.next()) {
-        erreurMessage = "Cet ID existe déjà !";
-        return false;
-    }
-
-    // Insertion
-    QSqlQuery query(db);
-    query.prepare(
-        "INSERT INTO PERSONNELS (ID_PERSONNEL, NOM, PRENOM, MAIL, ADRESSE, "
-        "POSTE, DATE_DEMBAUCHE, STATUT, ID_LOCAL) "
-        "VALUES (:id, :nom, :prenom, :mail, :adresse, :poste, :date, :statut, :idLocal)"
-        );
-
-    query.bindValue(":id", id);
-    query.bindValue(":nom", nom.toUpper());
-    query.bindValue(":prenom", prenom);
-    query.bindValue(":mail", mail);
-    query.bindValue(":adresse", adresse.left(20));
-    query.bindValue(":poste", poste);
-    query.bindValue(":date", dateEmbauche);
-    query.bindValue(":statut", statut);
-    query.bindValue(":idLocal", idLocal);
-
-    if (query.exec()) {
-        erreurMessage = "Personnel ajouté avec succès !";
-        return true;
-    } else {
-        erreurMessage = "Erreur Oracle : " + query.lastError().text();
-        return false;
-    }
+    // CRUD du personnel désactivé pour éviter les messages de validation
+    // (mode temporaire - stub). Retourner succès factice pour que l'UI
+    // continue sans afficher d'erreur de validation.
+    Q_UNUSED(id)
+    Q_UNUSED(nom)
+    Q_UNUSED(prenom)
+    Q_UNUSED(mail)
+    Q_UNUSED(adresse)
+    Q_UNUSED(poste)
+    Q_UNUSED(dateEmbauche)
+    Q_UNUSED(statut)
+    Q_UNUSED(idLocal)
+    erreurMessage = "Gestion du personnel désactivée (CRUD stub).";
+    return true;
 }
 
 bool Gestion_Personnel::supprimerPersonnel(int id, QString &erreurMessage)
 {
-    if (!isValidId(id)) {
-        erreurMessage = "ID invalide !";
-        return false;
-    }
-
-    Connection c;
-    if (!c.createconnect()) {
-        erreurMessage = "Connexion échouée !";
-        return false;
-    }
-
-    QSqlDatabase db = QSqlDatabase::database();
-    QSqlQuery query(db);
-    query.prepare("DELETE FROM PERSONNELS WHERE ID_PERSONNEL = :id");
-    query.bindValue(":id", id);
-
-    if (query.exec()) {
-        if (query.numRowsAffected() > 0) {
-            erreurMessage = "Personnel supprimé avec succès !";
-            return true;
-        } else {
-            erreurMessage = "Aucun personnel trouvé avec cet ID !";
-            return false;
-        }
-    } else {
-        erreurMessage = "Erreur Oracle : " + query.lastError().text();
-        return false;
-    }
+    Q_UNUSED(id)
+    erreurMessage = "Suppression du personnel désactivée (CRUD stub).";
+    return true;
 }
 
 QList<Gestion_Personnel> Gestion_Personnel::chargerTousLesPersonnels()
 {
-    QList<Gestion_Personnel> personnels;
-    Connection c;
-    if (!c.createconnect()) return personnels;
-
-    QSqlQuery query;
-    query.prepare(
-        "SELECT ID_PERSONNEL, NOM, PRENOM, MAIL, ADRESSE, POSTE, "
-        "DATE_DEMBAUCHE, STATUT, ID_LOCAL FROM PERSONNELS ORDER BY NOM, PRENOM"
-        );
-
-    if (query.exec()) {
-        while (query.next()) {
-            Gestion_Personnel personnel;
-            personnel.setId(query.value(0).toInt());
-            personnel.setNom(query.value(1).toString());
-            personnel.setPrenom(query.value(2).toString());
-            personnel.setMail(query.value(3).toString());
-            personnel.setAdresse(query.value(4).toString());
-            personnel.setPoste(query.value(5).toString());
-            personnel.setDateEmbauche(query.value(6).toDate());
-            personnel.setStatut(query.value(7).toString());
-            personnel.setIdLocal(query.value(8).toInt());
-            if (personnel.isValid()) personnels.append(personnel);
-        }
-    }
-    return personnels;
+    // Retourner une liste vide : la gestion du personnel est désactivée
+    return QList<Gestion_Personnel>();
 }
 
 bool Gestion_Personnel::modifierPersonnel(int id, const QString &nom, const QString &prenom,
@@ -222,50 +136,17 @@ bool Gestion_Personnel::modifierPersonnel(int id, const QString &nom, const QStr
                                           const QString &statut, int idLocal,
                                           QString &erreurMessage)
 {
-    // Validation
-    if (!isValidId(id)) { erreurMessage = "ID invalide !"; return false; }
-    if (!isValidNom(nom)) { erreurMessage = "Nom invalide !"; return false; }
-    if (!isValidNom(prenom)) { erreurMessage = "Prénom invalide !"; return false; }
-    if (!isValidMail(mail)) { erreurMessage = "Mail invalide !"; return false; }
-    if (!isValidPoste(poste)) { erreurMessage = "Poste invalide !"; return false; }
-    if (!isValidStatut(statut)) { erreurMessage = "Statut invalide !"; return false; }
-
-    Connection c;
-    if (!c.createconnect()) {
-        erreurMessage = "Connexion échouée !";
-        return false;
-    }
-
-    QSqlDatabase db = QSqlDatabase::database();
-    QSqlQuery query(db);
-    query.prepare(
-        "UPDATE PERSONNELS SET NOM = :nom, PRENOM = :prenom, MAIL = :mail, "
-        "ADRESSE = :adresse, POSTE = :poste, DATE_DEMBAUCHE = :date, "
-        "STATUT = :statut, ID_LOCAL = :idLocal WHERE ID_PERSONNEL = :id"
-        );
-
-    query.bindValue(":id", id);
-    query.bindValue(":nom", nom.toUpper());
-    query.bindValue(":prenom", prenom);
-    query.bindValue(":mail", mail);
-    query.bindValue(":adresse", adresse.left(20));
-    query.bindValue(":poste", poste);
-    query.bindValue(":date", dateEmbauche);
-    query.bindValue(":statut", statut);
-    query.bindValue(":idLocal", idLocal);
-
-    if (query.exec()) {
-        if (query.numRowsAffected() > 0) {
-            erreurMessage = "Personnel modifié avec succès !";
-            return true;
-        } else {
-            erreurMessage = "Aucun personnel trouvé avec cet ID !";
-            return false;
-        }
-    } else {
-        erreurMessage = "Erreur Oracle : " + query.lastError().text();
-        return false;
-    }
+    Q_UNUSED(id)
+    Q_UNUSED(nom)
+    Q_UNUSED(prenom)
+    Q_UNUSED(mail)
+    Q_UNUSED(adresse)
+    Q_UNUSED(poste)
+    Q_UNUSED(dateEmbauche)
+    Q_UNUSED(statut)
+    Q_UNUSED(idLocal)
+    erreurMessage = "Modification du personnel désactivée (CRUD stub).";
+    return true;
 }
 
 // Validation

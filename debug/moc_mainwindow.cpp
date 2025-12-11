@@ -8,6 +8,7 @@
 
 #include "../mainwindow.h"
 #include <QtNetwork/QSslError>
+#include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -85,6 +86,8 @@ constexpr auto qt_meta_stringdata_CLASSMainWindowENDCLASS = QtMocHelpers::string
     "onTableLocauxItemChanged",
     "onTableFournisseurItemChanged",
     "onTableProduitItemChanged",
+    "on_tablePersonnel_2_doubleClicked",
+    "chargerEtAfficherLocal",
     "on_searchLineEdit_3_textChanged",
     "on_btnExporter_3_clicked",
     "on_tableClients_doubleClicked",
@@ -98,7 +101,28 @@ constexpr auto qt_meta_stringdata_CLASSMainWindowENDCLASS = QtMocHelpers::string
     "on_btnExporter_5_clicked",
     "onFiltresProduitChanged",
     "rafraichirStatistiquesProduits",
-    "verifierStockFaible"
+    "verifierStockFaible",
+    "demarrerAnimationCA",
+    "arreterAnimationCA",
+    "updateCAAnimation",
+    "rechargerTableauLocaux",
+    "surlignerNouveauLocal",
+    "localId",
+    "validerChampLocal",
+    "champType",
+    "validerFormulaireLocalComplet",
+    "validerChiffreAffaires",
+    "on_btnFilter_2_clicked",
+    "on_btnExporter_2_clicked",
+    "on_btnSupprimerLocal_clicked",
+    "rafraichirToutesStatistiquesLocaux",
+    "onPageLocauxChanged",
+    "on_btnRechercher_2_clicked",
+    "rechercherLocalBouton",
+    "supprimerEtRafraichirLocal",
+    "on_btnConfirmer_6_clicked",
+    "on_lineEditPrenom_2_textChanged",
+    "onSerialReadyRead"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
@@ -111,7 +135,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSMainWindowENDCLASS[] = {
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-      52,   14, // methods
+      73,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -119,58 +143,79 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSMainWindowENDCLASS[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    0,  326,    2, 0x08,    1 /* Private */,
-       3,    1,  327,    2, 0x08,    2 /* Private */,
-       5,    1,  330,    2, 0x08,    4 /* Private */,
-       7,    1,  333,    2, 0x08,    6 /* Private */,
-       9,    0,  336,    2, 0x08,    8 /* Private */,
-      10,    1,  337,    2, 0x08,    9 /* Private */,
-      12,    0,  340,    2, 0x08,   11 /* Private */,
-      13,    1,  341,    2, 0x08,   12 /* Private */,
-      16,    1,  344,    2, 0x08,   14 /* Private */,
-      18,    0,  347,    2, 0x08,   16 /* Private */,
-      19,    0,  348,    2, 0x08,   17 /* Private */,
-      20,    0,  349,    2, 0x08,   18 /* Private */,
-      21,    0,  350,    2, 0x08,   19 /* Private */,
-      22,    0,  351,    2, 0x08,   20 /* Private */,
-      23,    0,  352,    2, 0x08,   21 /* Private */,
-      24,    0,  353,    2, 0x08,   22 /* Private */,
-      25,    0,  354,    2, 0x08,   23 /* Private */,
-      26,    0,  355,    2, 0x08,   24 /* Private */,
-      27,    0,  356,    2, 0x08,   25 /* Private */,
-      28,    0,  357,    2, 0x08,   26 /* Private */,
-      29,    0,  358,    2, 0x08,   27 /* Private */,
-      30,    0,  359,    2, 0x08,   28 /* Private */,
-      31,    0,  360,    2, 0x08,   29 /* Private */,
-      32,    0,  361,    2, 0x08,   30 /* Private */,
-      33,    0,  362,    2, 0x08,   31 /* Private */,
-      34,    1,  363,    2, 0x08,   32 /* Private */,
-      35,    1,  366,    2, 0x08,   34 /* Private */,
-      36,    1,  369,    2, 0x08,   36 /* Private */,
-      37,    1,  372,    2, 0x08,   38 /* Private */,
-      38,    1,  375,    2, 0x08,   40 /* Private */,
-      39,    1,  378,    2, 0x08,   42 /* Private */,
-      40,    1,  381,    2, 0x08,   44 /* Private */,
-      41,    1,  384,    2, 0x08,   46 /* Private */,
-      42,    1,  387,    2, 0x08,   48 /* Private */,
-      45,    1,  390,    2, 0x08,   50 /* Private */,
-      46,    1,  393,    2, 0x08,   52 /* Private */,
-      47,    1,  396,    2, 0x08,   54 /* Private */,
-      48,    1,  399,    2, 0x08,   56 /* Private */,
-      49,    1,  402,    2, 0x08,   58 /* Private */,
-      50,    0,  405,    2, 0x08,   60 /* Private */,
-      51,    1,  406,    2, 0x08,   61 /* Private */,
-      52,    1,  409,    2, 0x08,   63 /* Private */,
-      53,    0,  412,    2, 0x08,   65 /* Private */,
-      54,    0,  413,    2, 0x08,   66 /* Private */,
-      55,    0,  414,    2, 0x08,   67 /* Private */,
-      56,    0,  415,    2, 0x08,   68 /* Private */,
-      57,    0,  416,    2, 0x08,   69 /* Private */,
-      58,    1,  417,    2, 0x08,   70 /* Private */,
-      59,    0,  420,    2, 0x08,   72 /* Private */,
-      60,    0,  421,    2, 0x08,   73 /* Private */,
-      61,    0,  422,    2, 0x08,   74 /* Private */,
-      62,    0,  423,    2, 0x08,   75 /* Private */,
+       1,    0,  452,    2, 0x08,    1 /* Private */,
+       3,    1,  453,    2, 0x08,    2 /* Private */,
+       5,    1,  456,    2, 0x08,    4 /* Private */,
+       7,    1,  459,    2, 0x08,    6 /* Private */,
+       9,    0,  462,    2, 0x08,    8 /* Private */,
+      10,    1,  463,    2, 0x08,    9 /* Private */,
+      12,    0,  466,    2, 0x08,   11 /* Private */,
+      13,    1,  467,    2, 0x08,   12 /* Private */,
+      16,    1,  470,    2, 0x08,   14 /* Private */,
+      18,    0,  473,    2, 0x08,   16 /* Private */,
+      19,    0,  474,    2, 0x08,   17 /* Private */,
+      20,    0,  475,    2, 0x08,   18 /* Private */,
+      21,    0,  476,    2, 0x08,   19 /* Private */,
+      22,    0,  477,    2, 0x08,   20 /* Private */,
+      23,    0,  478,    2, 0x08,   21 /* Private */,
+      24,    0,  479,    2, 0x08,   22 /* Private */,
+      25,    0,  480,    2, 0x08,   23 /* Private */,
+      26,    0,  481,    2, 0x08,   24 /* Private */,
+      27,    0,  482,    2, 0x08,   25 /* Private */,
+      28,    0,  483,    2, 0x08,   26 /* Private */,
+      29,    0,  484,    2, 0x08,   27 /* Private */,
+      30,    0,  485,    2, 0x08,   28 /* Private */,
+      31,    0,  486,    2, 0x08,   29 /* Private */,
+      32,    0,  487,    2, 0x08,   30 /* Private */,
+      33,    0,  488,    2, 0x08,   31 /* Private */,
+      34,    1,  489,    2, 0x08,   32 /* Private */,
+      35,    1,  492,    2, 0x08,   34 /* Private */,
+      36,    1,  495,    2, 0x08,   36 /* Private */,
+      37,    1,  498,    2, 0x08,   38 /* Private */,
+      38,    1,  501,    2, 0x08,   40 /* Private */,
+      39,    1,  504,    2, 0x08,   42 /* Private */,
+      40,    1,  507,    2, 0x08,   44 /* Private */,
+      41,    1,  510,    2, 0x08,   46 /* Private */,
+      42,    1,  513,    2, 0x08,   48 /* Private */,
+      45,    1,  516,    2, 0x08,   50 /* Private */,
+      46,    1,  519,    2, 0x08,   52 /* Private */,
+      47,    1,  522,    2, 0x08,   54 /* Private */,
+      48,    1,  525,    2, 0x08,   56 /* Private */,
+      49,    1,  528,    2, 0x08,   58 /* Private */,
+      50,    1,  531,    2, 0x08,   60 /* Private */,
+      51,    1,  534,    2, 0x08,   62 /* Private */,
+      52,    0,  537,    2, 0x08,   64 /* Private */,
+      53,    1,  538,    2, 0x08,   65 /* Private */,
+      54,    1,  541,    2, 0x08,   67 /* Private */,
+      55,    0,  544,    2, 0x08,   69 /* Private */,
+      56,    0,  545,    2, 0x08,   70 /* Private */,
+      57,    0,  546,    2, 0x08,   71 /* Private */,
+      58,    0,  547,    2, 0x08,   72 /* Private */,
+      59,    0,  548,    2, 0x08,   73 /* Private */,
+      60,    1,  549,    2, 0x08,   74 /* Private */,
+      61,    0,  552,    2, 0x08,   76 /* Private */,
+      62,    0,  553,    2, 0x08,   77 /* Private */,
+      63,    0,  554,    2, 0x08,   78 /* Private */,
+      64,    0,  555,    2, 0x08,   79 /* Private */,
+      65,    0,  556,    2, 0x08,   80 /* Private */,
+      66,    0,  557,    2, 0x08,   81 /* Private */,
+      67,    0,  558,    2, 0x08,   82 /* Private */,
+      68,    0,  559,    2, 0x08,   83 /* Private */,
+      69,    1,  560,    2, 0x08,   84 /* Private */,
+      71,    2,  563,    2, 0x08,   86 /* Private */,
+      73,    0,  568,    2, 0x08,   89 /* Private */,
+      74,    1,  569,    2, 0x08,   90 /* Private */,
+      75,    0,  572,    2, 0x08,   92 /* Private */,
+      76,    0,  573,    2, 0x08,   93 /* Private */,
+      77,    0,  574,    2, 0x08,   94 /* Private */,
+      78,    0,  575,    2, 0x08,   95 /* Private */,
+      79,    0,  576,    2, 0x08,   96 /* Private */,
+      80,    0,  577,    2, 0x08,   97 /* Private */,
+      81,    0,  578,    2, 0x08,   98 /* Private */,
+      82,    1,  579,    2, 0x08,   99 /* Private */,
+      83,    0,  582,    2, 0x08,  101 /* Private */,
+      84,    1,  583,    2, 0x08,  102 /* Private */,
+      85,    0,  586,    2, 0x08,  104 /* Private */,
 
  // slots: parameters
     QMetaType::Void,
@@ -211,6 +256,8 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSMainWindowENDCLASS[] = {
     QMetaType::Void, 0x80000000 | 43,   44,
     QMetaType::Void, 0x80000000 | 43,   44,
     QMetaType::Void, 0x80000000 | 43,   44,
+    QMetaType::Void, 0x80000000 | 14,   15,
+    QMetaType::Void, QMetaType::Int,   17,
     QMetaType::Void, QMetaType::QString,   11,
     QMetaType::Void,
     QMetaType::Void, 0x80000000 | 14,   15,
@@ -224,6 +271,25 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSMainWindowENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int,   70,
+    QMetaType::Bool, QMetaType::Int, QMetaType::QString,   72,   11,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::QString,   11,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int,   70,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::QString,   11,
     QMetaType::Void,
 
        0        // eod
@@ -333,6 +399,12 @@ Q_CONSTINIT const QMetaObject MainWindow::staticMetaObject = { {
         // method 'onTableProduitItemChanged'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<QTableWidgetItem *, std::false_type>,
+        // method 'on_tablePersonnel_2_doubleClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QModelIndex &, std::false_type>,
+        // method 'chargerEtAfficherLocal'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_searchLineEdit_3_textChanged'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
@@ -364,6 +436,50 @@ Q_CONSTINIT const QMetaObject MainWindow::staticMetaObject = { {
         // method 'rafraichirStatistiquesProduits'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'verifierStockFaible'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'demarrerAnimationCA'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'arreterAnimationCA'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'updateCAAnimation'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'rechargerTableauLocaux'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'surlignerNouveauLocal'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'validerChampLocal'
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        // method 'validerFormulaireLocalComplet'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'validerChiffreAffaires'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        // method 'on_btnFilter_2_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_btnExporter_2_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_btnSupprimerLocal_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'rafraichirToutesStatistiquesLocaux'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'onPageLocauxChanged'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_btnRechercher_2_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'rechercherLocalBouton'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'supprimerEtRafraichirLocal'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_btnConfirmer_6_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_lineEditPrenom_2_textChanged'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        // method 'onSerialReadyRead'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
@@ -413,20 +529,42 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 35: _t->onTableLocauxItemChanged((*reinterpret_cast< std::add_pointer_t<QTableWidgetItem*>>(_a[1]))); break;
         case 36: _t->onTableFournisseurItemChanged((*reinterpret_cast< std::add_pointer_t<QTableWidgetItem*>>(_a[1]))); break;
         case 37: _t->onTableProduitItemChanged((*reinterpret_cast< std::add_pointer_t<QTableWidgetItem*>>(_a[1]))); break;
-        case 38: _t->on_searchLineEdit_3_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 39: _t->on_btnExporter_3_clicked(); break;
-        case 40: _t->on_tableClients_doubleClicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
-        case 41: _t->chargerEtAfficherClient((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 42: _t->onFiltresChanged(); break;
-        case 43: _t->rafraichirStatistiquesClients(); break;
-        case 44: _t->onPageChanged(); break;
-        case 45: _t->on_btnUploadPhoto_clicked(); break;
-        case 46: _t->on_btnUploadOrdonnance_clicked(); break;
-        case 47: _t->on_searchLineEdit_5_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 48: _t->on_btnExporter_5_clicked(); break;
-        case 49: _t->onFiltresProduitChanged(); break;
-        case 50: _t->rafraichirStatistiquesProduits(); break;
-        case 51: _t->verifierStockFaible(); break;
+        case 38: _t->on_tablePersonnel_2_doubleClicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
+        case 39: _t->chargerEtAfficherLocal((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 40: _t->on_searchLineEdit_3_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 41: _t->on_btnExporter_3_clicked(); break;
+        case 42: _t->on_tableClients_doubleClicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
+        case 43: _t->chargerEtAfficherClient((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 44: _t->onFiltresChanged(); break;
+        case 45: _t->rafraichirStatistiquesClients(); break;
+        case 46: _t->onPageChanged(); break;
+        case 47: _t->on_btnUploadPhoto_clicked(); break;
+        case 48: _t->on_btnUploadOrdonnance_clicked(); break;
+        case 49: _t->on_searchLineEdit_5_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 50: _t->on_btnExporter_5_clicked(); break;
+        case 51: _t->onFiltresProduitChanged(); break;
+        case 52: _t->rafraichirStatistiquesProduits(); break;
+        case 53: _t->verifierStockFaible(); break;
+        case 54: _t->demarrerAnimationCA(); break;
+        case 55: _t->arreterAnimationCA(); break;
+        case 56: _t->updateCAAnimation(); break;
+        case 57: _t->rechargerTableauLocaux(); break;
+        case 58: _t->surlignerNouveauLocal((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 59: { bool _r = _t->validerChampLocal((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])));
+            if (_a[0]) *reinterpret_cast< bool*>(_a[0]) = std::move(_r); }  break;
+        case 60: _t->validerFormulaireLocalComplet(); break;
+        case 61: _t->validerChiffreAffaires((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 62: _t->on_btnFilter_2_clicked(); break;
+        case 63: _t->on_btnExporter_2_clicked(); break;
+        case 64: _t->on_btnSupprimerLocal_clicked(); break;
+        case 65: _t->rafraichirToutesStatistiquesLocaux(); break;
+        case 66: _t->onPageLocauxChanged(); break;
+        case 67: _t->on_btnRechercher_2_clicked(); break;
+        case 68: _t->rechercherLocalBouton(); break;
+        case 69: _t->supprimerEtRafraichirLocal((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 70: _t->on_btnConfirmer_6_clicked(); break;
+        case 71: _t->on_lineEditPrenom_2_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 72: _t->onSerialReadyRead(); break;
         default: ;
         }
     }
@@ -451,13 +589,13 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 52)
+        if (_id < 73)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 52;
+        _id -= 73;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 52)
+        if (_id < 73)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 52;
+        _id -= 73;
     }
     return _id;
 }
